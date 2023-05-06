@@ -1,3 +1,4 @@
+# FE RULES
 ## 코드 컨벤션
 
 #### 문장이 종료될 때 세미콜론을 붙인다.
@@ -10,7 +11,7 @@ function foo(){
   console.log('test');
 }
 ```
-#### 주석은 설명하련느 구문에 맞춰 들여쓰기한다.
+#### 주석은 설명하려는 구문에 맞춰 들여쓰기한다.
 ```javascript
 // Good
 function someFunction() {
@@ -29,32 +30,131 @@ a + b + c + d // good
 var arr = [1,2,3,4]; //bad
 var arr = [1, 2, 3, 4]; //good
 ```
+#### 따옴표는 작은 따옴표를 사용한다.
+```javascript
+import App from './App';
+```
+#### 컴포넌트 생성은 화살표 함수를 이용한다.
+```javascript
+const App = () => {
+  return <div>App</div>
+}
+```
+#### 스타일드 컴포넌트를 본 컴포넌트 코드 export문 아래에 작성한다.
+```javascript
+const App = () => {
+  return <div>App</div>
+}
+export default App;
+
+const StyledDiv = styled.div`
+  ...styles
+`
+```
+#### import 순서는 기본 린트 설정을 따른다.
+```
+// 외부 라이브러리 패키지
+// 컴포넌트
+// 스타일 관련 파일
+
+```
+
+## 네이밍 컨벤션
+
+#### 함수, 변수명은 카멜케이스로 작성한다.
+```javascript
+const value = 1;
+const getData = () => {};
+```
+#### 상수는 스크리밍 스네이크 표기법으로 작성한다.
+```javascript
+const RADIUS = 10;
+const ERR_MSG = 'error message';
+```
+#### 컴포넌트명의 첫 글자는 파스칼 케이스로 작성한다.
+```javascript
+const App = () => {
+  return <div>App</div>
+}
+```
+#### 스타일드 컴포넌트는 앞에 Styled를 붙인다.
+```javascript
+const StyledList = styled.li`
+  ...styles
+`;
+const StyledWrapper = styled.div`
+  ...styles
+`;
+```
+#### css 클래스명을 사용할 때는 BEM방식을 사용한다.
+```css
+.card
+.card__icon
+.card__icon--red
+.card-list
+```
+```
+BEM 
+1. 모두 소문자 
+
+2. 두단어의 조합은 대시로 연결
+   (O) "red-box"
+   (X) "redBox" 
+
+3. 자식 class name은 부모 class name 뒤에 언더바 **두개**를 붙인 후 시작한다. 
+   (O) 부모 class name: "card" --> 자식 class name: "card__icon" 
+   (X) 부모 class name: "card" --> 자식 class name: "card_icon" 
+   (X) 부모 class name: "card" --> 자식 class name: "card icon" 
+
+4. 같은 컴포넌트지만 스타일링만 다를때는 대시 두개를 붙인다. 
+   (O) "background" & "background--dark"
+   (X) "background" & "background dark"
+```
+#### 컴포넌트가 아닌 파일은 카멜케이스를 이용해서 작성한다.
+```shell
+src
+ ┣ hooks
+ ┃ ┗ customHooks.ts
+```
+#### 컴포넌트 확장자는 .tsx를 사용한다.
+```shell
+src
+ ┣ components
+ ┃ ┗ components.tsx
+```
+#### props로 전달받는 인자가 컴포넌트일 때는 파스칼케이스를 사용한다. 그 외는 카멜케이스를 사용한다.
+```javascript
+const Card = ({ value, Component }) => {
+  return <div>
+    { value }
+    <Component/>
+  </div>
+}
+```
 
 ## 커밋 컨벤션
 - 커밋 유형은 영어 소문자로 작성한다.
 
-    | 커밋 유형 | 의미 |
-    | --- | --- |
-    | feat | 새로운 기능 추가 |
-    | fix | 버그 수정 |
-    | docs | 문서 수정 |
-    | style | 코드 formatting, 세미콜론 누락, 코드 자체의 변경이 없는 경우 |
-    | refactor | 코드 리팩토링 |
-    | test | 테스트 코드, 리팩토링 테스트 코드 추가 |
-    | chore | 패키지 매니저 수정, 그 외 기타 수정 ex) .gitignore |
-    | design | CSS 등 사용자 UI 디자인 변경 |
-    | comment | 필요한 주석 추가 및 변경 |
-    | rename | 파일 또는 폴더 명을 수정하거나 옮기는 작업만인 경우 |
-    | remove | 파일을 삭제하는 작업만 수행한 경우 |
-    | !BREAKING CHANGE | 커다란 API 변경의 경우 |
-    | !HOTFIX | 급하게 치명적인 버그를 고쳐야 하는 경우 |
-    | setting | 기본 세팅 변경의 경우 |
+  | 깃모지 | 커밋 유형 | 의미 |
+  | --- | --- | --- |
+  | :sparkles: | feat | 새로운 기능 추가 |
+  | :bug: | fix | 버그 수정 |
+  | :memo: | docs | 문서 수정 |
+  | :lipstick: | style | 코드 formatting, 세미콜론 누락, 코드 자체의 변경이 없는 경우 |
+  | :recycle: | refactor | 코드 리팩토링 |
+  | :white_check_mark: | test | 테스트 코드, 리팩토링 테스트 코드 추가 |
+  | :package: | chore | 패키지 매니저 수정, 그 외 기타 수정 ex) .gitignore |
+  | :art: | design | CSS 등 사용자 UI 디자인 변경 |
+  | :bulb: | comment | 필요한 주석 추가 및 변경 |
+  | :truck: | rename | 파일 또는 폴더 명을 수정하거나 옮기는 작업만인 경우 |
+  | :fire: | remove | 파일을 삭제하는 작업만 수행한 경우 |
+  | :label: | type | 타입을 추가하거나 수정하는 경우 |
     
 - 깃모지를 이용하여 의미를 추가한다.
 ex) 🎉, 🐛, 🔥 ...
 
-- 커밋 메시지는 한글로 작성하여 내용 전달을 쉽게한다.
-- 본문에는 변경 내용과 이유를 설명한다.
+- 커밋 메시지는 한글로 작성하여 내용 전달을 쉽게 한다.
+- 본문에는 변경 내용과 이유를 설명한다. (필요할 때)
 - 제목의 끝에는 .을 붙이지 않는다.
 - 본문에 여러 항목이 있다면, 글머리 기호를 통해 가독성을 높인다.
 ```
@@ -82,32 +182,26 @@ git checkkout fe-feat/home
 git merge fe-dev # 이후 로컬에서 충돌 해결
 git push origin fe-feat/home
 ```
+#### merge는 오후 1시에 진행한다.
 
 ## 폴더 구조
 ```shell
 src
- ┣ app
+ ┣ asset
+ ┣ constants
+ ┣ types
+ ┣ store
  ┣ components
- ┃ ┣ ui
- ┃ ┗ Components.tsx
+ ┣ ┣ elements # html element 한 개를 담당하는 컴포넌트
+ ┣ ┣ ui # 모달, 페이지네이션과 같은 ui를 담당하는 컴포넌트
+ ┣ ┗ common # 공통으로 사용하는 컴포넌트
  ┣ data
- ┣ features
+ ┣ slice
+ ┣ utils
  ┣ hooks
- ┃ ┗ customHooks.ts
- ┣ layouts
- ┃ ┣ Aside
- ┃ ┣ Footer
- ┃ ┣ Header
- ┃ ┣ Main
- ┃ ┗ Nav
- ┣ pages
- ┃ ┣ 404
- ┃ ┣ Ask
- ┃ ┣ Login
- ┃ ┣ Main
- ┃ ┣ Register
- ┃ ┗ Template
- ┣ styles
+ ┣ layouts # 레이아웃 담당 컴포넌트 폴더 생성 후 작업
+ ┣ pages # 페이지 담당 컴포넌트 폴더 생성 후 작업
+ ┣ styles # 공통으로 사용하는 스타일드 컴포넌트
  ┣ App.tsx
  ┗ index.tsx
 ```
