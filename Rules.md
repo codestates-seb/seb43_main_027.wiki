@@ -180,7 +180,9 @@ git checkout fe-dev
 git pull origin fe-dev # 원격 저장소에 변경 사항 반영
 git checkout fe-feat/home #  작업 브랜치로 이동
 git merge fe-dev # 작업 브랜치에서 개발 브랜치 머지 이후 로컬에서 충돌 해결
-git push origin fe-feat/home
+git add . # 충돌 해결된 파일들 add
+git commit -m ':bug: fix: 머지 충돌 해결' # 커밋 메시지 작성
+git push origin fe-feat/home # 충돌 해결 후 push ( 자동으로 pr에 반영됨 )
 ```
 #### merge는 오후 1시에 진행한다.
 
