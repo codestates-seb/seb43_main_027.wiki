@@ -137,18 +137,19 @@ const Card = ({ value, Component }) => {
 
   | 깃모지 | 커밋 유형 | 의미 |
   | --- | --- | --- |
-  | :sparkles: | feat | 새로운 기능 추가 |
-  | :bug: | fix | 버그 수정 |
-  | :memo: | docs | 문서 수정 |
-  | :lipstick: | style | 코드 formatting, 세미콜론 누락, 코드 자체의 변경이 없는 경우 |
-  | :recycle: | refactor | 코드 리팩토링 |
-  | :white_check_mark: | test | 테스트 코드, 리팩토링 테스트 코드 추가 |
-  | :package: | chore | 패키지 매니저 수정, 그 외 기타 수정 ex) .gitignore |
-  | :art: | design | CSS 등 사용자 UI 디자인 변경 |
-  | :bulb: | comment | 필요한 주석 추가 및 변경 |
-  | :truck: | rename | 파일 또는 폴더 명을 수정하거나 옮기는 작업만인 경우 |
-  | :fire: | remove | 파일을 삭제하는 작업만 수행한 경우 |
-  | :label: | type | 타입을 추가하거나 수정하는 경우 |
+  | `:sparkles:` | feat | 새로운 기능 추가 |
+  | `:bug:` | fix | 버그 수정 |
+  | `:memo:` | docs | 문서 수정 |
+  | `:lipstick:` | style | 코드 formatting, 세미콜론 누락, 코드 자체의 변경이 없는 경우 |
+  | `:recycle:` | refactor | 코드 리팩토링 |
+  | `:white_check_mark:` | test | 테스트 코드, 리팩토링 테스트 코드 추가 |
+  | `:package:` | chore | 패키지 매니저 수정, 그 외 기타 수정 ex) .gitignore |
+  | `:art:` | design | CSS 등 사용자 UI 디자인 변경 |
+  | `:bulb:` | comment | 필요한 주석 추가 및 변경 |
+  | `:truck:` | rename | 파일 또는 폴더 명을 수정하거나 옮기는 작업만인 경우 |
+  | `:fire:` | remove | 파일을 삭제하는 작업만 수행한 경우 |
+  | `:label:` | type | 타입을 추가하거나 수정하는 경우 |
+  | `:tada:` | init | 초기 세팅 및 초기화할 경우 |
     
 - 깃모지를 이용하여 의미를 추가한다.
 ex) 🎉, 🐛, 🔥 ...
