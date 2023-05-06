@@ -177,10 +177,8 @@ git checkout fe-feat/home
 git push origin fe-feat/home # 이후 fe-dev에 pr을 보낸다.
 
 # pr 시 충돌 발생
-git checkout fe-dev
-git pull origin fe-dev
-git checkkout fe-feat/home
-git merge fe-dev # 이후 로컬에서 충돌 해결
+git pull origin fe-dev # 원격 저장소에 변경 사항 반영
+git merge fe-dev # 작업 브랜치에서 개발 브랜치 머지 이후 로컬에서 충돌 해결
 git push origin fe-feat/home
 ```
 #### merge는 오후 1시에 진행한다.
