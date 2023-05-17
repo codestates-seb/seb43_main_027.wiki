@@ -150,7 +150,7 @@ const Card = ({ value, Component }) => {
   | `:fire:` | remove | 파일을 삭제하는 작업만 수행한 경우 |
   | `:label:` | type | 타입을 추가하거나 수정하는 경우 |
   | `:tada:` | init | 초기 세팅 및 초기화할 경우 |
-    
+  | `:construction:` | wip | 아직 진행 중인 작업이 있는 경우 |  
 - 깃모지를 이용하여 의미를 추가한다.
 ex) 🎉, 🐛, 🔥 ...
 
